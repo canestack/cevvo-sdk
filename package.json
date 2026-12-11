@@ -1,0 +1,48 @@
+{
+  "name": "cevvo",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and CLI for Cevvo pricing data and multi-provider sandbox routing.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cevvo": "./dist/cli.js",
+    "cvo": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/cli.js', 0o755))\"",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "modal": ">=0.12.0"
+  },
+  "peerDependenciesMeta": {
+    "modal": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/canestack/cevvo-sdk.git"
+  },
+  "homepage": "https://cevvo.ai/api/sdks/"
+}

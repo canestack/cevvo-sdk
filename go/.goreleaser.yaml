@@ -1,0 +1,51 @@
+# Run from the go/ directory: goreleaser release --config .goreleaser.yaml
+version: 2
+
+project_name: cevvo
+
+builds:
+  - id: cevvo
+    main: ./cmd/cevvo
+    binary: cevvo
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+  - id: cvo
+    main: ./cmd/cevvo
+    binary: cvo
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    ids:
+      - cevvo
+      - cvo
+    name_template: "cevvo_{{ .Os }}_{{ .Arch }}"
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+
+checksum:
+  name_template: checksums.txt
